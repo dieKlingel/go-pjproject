@@ -31,6 +31,20 @@ class SwigDirector_AudioMediaPort : public pj::AudioMediaPort
   Swig_memory *swig_mem;
 };
 
+class SwigDirector_AudioMediaAiPort : public pj::AudioMediaAiPort
+{
+ public:
+  SwigDirector_AudioMediaAiPort(int swig_p);
+  virtual ~SwigDirector_AudioMediaAiPort();
+  void _swig_upcall_onEvent(pj::AiMediaEvent const &event) {
+    pj::AudioMediaAiPort::onEvent(event);
+  }
+  virtual void onEvent(pj::AiMediaEvent const &event);
+ private:
+  intgo go_val;
+  Swig_memory *swig_mem;
+};
+
 class SwigDirector_AudioMediaPlayer : public pj::AudioMediaPlayer
 {
  public:
@@ -140,6 +154,10 @@ class SwigDirector_Account : public pj::Account
     pj::Account::onMwiInfo(prm);
   }
   virtual void onMwiInfo(pj::OnMwiInfoParam &prm);
+  void _swig_upcall_onAuthChallenge(pj::OnAuthChallengeParam &prm) {
+    pj::Account::onAuthChallenge(prm);
+  }
+  virtual void onAuthChallenge(pj::OnAuthChallengeParam &prm);
  private:
   intgo go_val;
   Swig_memory *swig_mem;
