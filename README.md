@@ -36,7 +36,7 @@ Here you can find an overview from which [pjproject](https://github.com/pjsip/pj
 | v1.0.1                  | 2.15            |
 | v1.0.2                  | 2.15.1          |
 | v1.0.3                  | 2.16            |
-
+| v1.1.0                  | 2.17            |
 
 ## Develop
 
